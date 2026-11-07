@@ -1,0 +1,76 @@
+@baseUrl = http://localhost:3002
+
+
+### Вход
+POST {{baseUrl}}/api/login HTTP/1.1
+Host: localhost:3002
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "123456"
+}
+
+
+### Вход с не всеми полями
+POST {{baseUrl}}/api/login HTTP/1.1
+Host: localhost:3002
+Content-Type: application/json
+
+{
+  "email": "demo@example.com"
+}
+
+
+### Вход с неправильным паролем
+POST {{baseUrl}}/api/login HTTP/1.1
+Host: localhost:3002
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "123"
+}
+
+
+### Регистрация
+POST {{baseUrl}}/api/register HTTP/1.1
+Host: localhost:3002
+Content-Type: application/json
+
+{
+  "name": "Николай",
+  "email": "felix@example.com",
+  "password": "qwerty123"
+}
+
+
+### Регистрация с не всеми полями
+POST {{baseUrl}}/api/register HTTP/1.1
+Host: localhost:3002
+Content-Type: application/json
+
+{
+  "name": "Николай",
+  "email": "felix@example.com"
+}
+
+
+
+### Повторная регистрация
+POST {{baseUrl}}/api/register HTTP/1.1
+Host: localhost:3002
+Content-Type: application/json
+
+{
+  "name": "Николай",
+  "email": "felix@example.com",
+  "password": "qwerty123"
+}
+
+
+### Проверка аутентификации
+GET {{baseUrl}}/api/auth/check HTTP/1.1
+Host: localhost:3002
+Authorization: Bearer randomToken
+X-User-Id: 4
