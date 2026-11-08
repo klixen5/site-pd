@@ -1,29 +1,3 @@
-import pg from 'pg'
-
-const { Pool } = pg
-
-export function createPoolFromEnv() {
-  const {
-    PGHOST = 'localhost',
-    PGPORT = '5432',
-    PGDATABASE = 'ohrana_truda',
-    PGUSER = 'ohrana_user',
-    PGPASSWORD
-  } = process.env
-
-  if (!PGPASSWORD) {
-    throw new Error('PGPASSWORD не задан. Создайте server/.env (см. server/.env.example).')
-  }
-
-  return new Pool({
-    host: PGHOST,
-    port: Number(PGPORT),
-    database: PGDATABASE,
-    user: PGUSER,
-    password: PGPASSWORD
-  })
-}
-
 export async function ensureSchema(pool) {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
@@ -91,4 +65,3 @@ export async function ensureSchema(pool) {
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_test_results_user_id ON test_results(user_id);`)
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_test_results_user_test_id ON test_results(user_id, test_id);`)
 }
-
