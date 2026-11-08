@@ -11,6 +11,9 @@
     "start": "cd server && node index.js"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "concurrently": "^8.2.2",
+    "typescript": "^7.0.2"
   }
 }
