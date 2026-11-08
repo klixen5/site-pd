@@ -1,25 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useTraining } from './useTraining'
 import './Training.css'
 
 export default function Training() {
-  const [types, setTypes] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetch('/api/training')
-      .then(res => res.json())
-      .then(data => {
-        setTypes(data.types || [])
-        setLoading(false)
-      })
-      .catch(() => {
-        setTypes([
-          { id: 1, name: 'Вводный инструктаж', description: 'Проводится при приеме на работу', frequency: 'Один раз при приеме' },
-          { id: 2, name: 'Первичный инструктаж', description: 'На рабочем месте перед началом работы', frequency: 'При приеме на работу' },
-        ])
-        setLoading(false)
-      })
-  }, [])
+  const { types, loading } = useTraining()
 
   return (
     <div className="training-page">

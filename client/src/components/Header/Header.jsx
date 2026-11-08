@@ -1,31 +1,8 @@
-import { NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { useState, useEffect } from 'react'
-import './Layout.css'
+import { NavLink } from 'react-router-dom'
 
-export default function Layout({ children }) {
-  const [user, setUser] = useState(null)
-  const navigate = useNavigate()
-  const location = useLocation()
-
-  useEffect(() => {
-    const userData = localStorage.getItem('user')
-    if (userData) {
-      setUser(JSON.parse(userData))
-    } else {
-      setUser(null)
-    }
-  }, [location.pathname])
-
-  const handleLogout = () => {
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    setUser(null)
-    navigate('/login')
-  }
-
+export default function Header({ user, handleLogout }) {
   return (
-    <div className="layout">
-      <header className="header">
+    <header className="header">
         <div className="container header-inner">
           <NavLink to="/home" className="logo">
             <span className="logo-icon">🛡️</span>
@@ -68,16 +45,5 @@ export default function Layout({ children }) {
           </div>
         </div>
       </header>
-      <main className="main">
-        <div className="container">
-          {children}
-        </div>
-      </main>
-      <footer className="footer">
-        <div className="container footer-inner">
-          <p>© {new Date().getFullYear()} Охрана труда. Все права защищены.</p>
-        </div>
-      </footer>
-    </div>
   )
 }

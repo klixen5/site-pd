@@ -1,67 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useProfile } from './useProfile'
 import { Navigate } from 'react-router-dom'
-import { authHeaders } from '../lib/apiHeaders'
 import './Profile.css'
 
 function Profile() {
-  const [user, setUser] = useState(null)
-  const [stats, setStats] = useState(null)
-  const [results, setResults] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState('stats')
-  const [noUser, setNoUser] = useState(false)
-
-  useEffect(() => {
-    const userData = localStorage.getItem('user')
-    if (userData) {
-      setUser(JSON.parse(userData))
-    } else {
-      setNoUser(true)
-      setLoading(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (user) {
-      fetchUserData()
-    }
-  }, [user])
-
-  const fetchUserData = async () => {
-    try {
-      const statsResponse = await fetch(`/api/user-stats/${user.id}`, {
-        headers: authHeaders()
-      })
-      
-      const resultsResponse = await fetch(`/api/test-results/${user.id}`, {
-        headers: authHeaders()
-      })
-      
-      if (statsResponse.ok) {
-        const statsData = await statsResponse.json()
-        setStats(statsData.stats)
-      }
-      
-      if (resultsResponse.ok) {
-        const resultsData = await resultsResponse.json()
-        setResults(resultsData.results)
-      }
-    } catch (error) {
-      console.error('Ошибка загрузки данных:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('ru-RU', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    })
-  }
+  const { user, stats, results, loading, activeTab, setActiveTab, noUser, formatDate } = useProfile()
 
   if (loading) {
     return (
@@ -92,13 +34,13 @@ function Profile() {
       </div>
 
       <div className="profile-tabs">
-        <button 
+        <button
           className={`tab-button ${activeTab === 'stats' ? 'active' : ''}`}
           onClick={() => setActiveTab('stats')}
         >
           📊 Статистика
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'results' ? 'active' : ''}`}
           onClick={() => setActiveTab('results')}
         >

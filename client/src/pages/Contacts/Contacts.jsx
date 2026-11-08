@@ -1,30 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useContacts } from './useContacts'
 import './Contacts.css'
 
 export default function Contacts() {
-  const [about, setAbout] = useState(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetch('/api/about')
-      .then(res => res.json())
-      .then(data => {
-        setAbout(data)
-        setLoading(false)
-      })
-      .catch(() => {
-        setAbout({
-          title: 'Отдел охраны труда',
-          description: 'Обеспечение безопасности и охраны здоровья работников предприятия',
-          contacts: {
-            phone: '+7 (XXX) XXX-XX-XX',
-            email: 'ohrana@enterprise.ru',
-            address: 'ул. Примерная, д. 1, каб. 101'
-          }
-        })
-        setLoading(false)
-      })
-  }, [])
+  const { about, loading } = useContacts()
 
   if (loading) return <p className="loading">Загрузка...</p>
   if (!about) return null

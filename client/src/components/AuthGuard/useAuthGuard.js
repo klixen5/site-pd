@@ -1,14 +1,14 @@
+import { checkAuth as checkAuthRequest } from '../../api/auth'
 import { useState, useEffect } from 'react'
-import { Navigate } from 'react-router-dom'
 
-function AuthGuard({ children }) {
+export function useAuthGuard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const checkAuth = async () => {
       const token = localStorage.getItem('token')
-      
+
       if (!token) {
         setIsAuthenticated(false)
         setLoading(false)
@@ -23,12 +23,10 @@ function AuthGuard({ children }) {
         } catch {
           userId = ''
         }
-        const response = await fetch('/api/auth/check', {
-          headers: {
+        const response = await checkAuthRequest({
             'Authorization': `Bearer ${token}`,
             ...(userId ? { 'X-User-Id': userId } : {})
-          }
-        })
+          })
 
         if (response.ok) {
           try {
@@ -55,22 +53,5 @@ function AuthGuard({ children }) {
     checkAuth()
   }, [])
 
-  if (loading) {
-    return <div style={{ 
-      display: 'flex', 
-      justifyContent: 'center', 
-      alignItems: 'center', 
-      height: '100vh' 
-    }}>
-      Загрузка...
-    </div>
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/" replace />
-  }
-
-  return children
+  return { isAuthenticated, loading }
 }
-
-export default AuthGuard
