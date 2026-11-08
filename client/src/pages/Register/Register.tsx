@@ -10,11 +10,11 @@ export default function Register() {
       <div className="auth-card">
         <h1 className="auth-card__title">Регистрация</h1>
         <p className="auth-card__hint">
-          Создайте аккаунт для доступа к системеяч
+          Создайте аккаунт для доступа к системе
         </p>
 
         {state.status === "rejected" && (
-          <div className="error-message">{state.error}</div>
+          <div className="error-message" role="alert">{state.error}</div>
         )}
 
         <form className="auth-form" onSubmit={handleSubmit}>
