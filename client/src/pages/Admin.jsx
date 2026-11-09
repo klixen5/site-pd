@@ -328,10 +328,15 @@ export default function Admin() {
             </label>
             <label>
               Категория
-              <input
+               <select
                 value={testForm.category}
                 onChange={e => setTestForm({ ...testForm, category: e.target.value })}
-              />
+                 required
+                 >
+                <option value="" disabled>Выберите категорию</option>
+                <option value="Обязательный">Обязательный</option>
+                <option value="Специализированный">Специализированный</option>
+               </select>
             </label>
             <div className="admin-row">
               <label>
@@ -487,12 +492,18 @@ export default function Admin() {
             </label>
             <label>
               Категория
-              <input
-                value={docForm.category}
-                onChange={e => setDocForm({ ...docForm, category: e.target.value })}
-                required
-              />
-            </label>
+               <select
+               value={docForm.category}
+               onChange={e => setDocForm({ ...docForm, category: e.target.value })}
+                 required
+                >
+                 <option value="" disabled>Выберите категорию</option>
+                 <option value="Политика">Политика</option>
+                 <option value="Инструкции">Инструкции</option>
+                 <option value="Нормативы">Нормативы</option>
+                 <option value="СИЗ">СИЗ</option>
+               </select>
+             </label>
             <label>
               Дата документа
               <input
