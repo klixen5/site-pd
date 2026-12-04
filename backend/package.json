@@ -8,7 +8,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "typecheck": "tsx --noEmit"
+    "typecheck": "tsx --noEmit",
+    "migrate": "node-pg-migrate"
   },
   "keywords": [],
   "author": "",
