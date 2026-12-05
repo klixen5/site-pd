@@ -1,3 +1,4 @@
+import { ZodError } from 'zod'
 import type { ErrorRequestHandler } from 'express'
 import { AppError, type ErrorCode } from '../errors/AppError.js'
 import type { ErrorResponse } from '../contracts/errorResponse.js'
@@ -12,7 +13,7 @@ const errorStatuses: Record<ErrorCode, number> = {
 }
 
 export const errorHandler: ErrorRequestHandler<Record<string, string>, ErrorResponse> = (
-  err,
+  err: unknown,
   req,
   res,
   next
@@ -44,6 +45,23 @@ export const errorHandler: ErrorRequestHandler<Record<string, string>, ErrorResp
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid JSON body'
+      }
+    })
+
+    return
+  }
+
+  if (err instanceof ZodError) {
+    const details = err.issues.map(issue => ({
+      path: issue.path.map(key => typeof key === 'symbol' ? String(key) : key),
+      message: issue.message
+    }))
+
+    res.status(400).json({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Invalid request data',
+        details
       }
     })
 
