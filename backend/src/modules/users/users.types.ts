@@ -16,3 +16,9 @@ export interface User {
   role: UserRole
   createdAt: Date
 }
+
+export interface CreateUserData {
+  email: string
+  name: string
+  passwordHash: string
+}
