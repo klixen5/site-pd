@@ -32,12 +32,13 @@ export async function findByEmail(email: string): Promise<User | null> {
   return result.rows[0] ?? null
 }
 
-export async function create({ email, name, passwordHash }: CreateUserData): Promise<User> {
+export async function create({ email, name, passwordHash }: CreateUserData): Promise<User | null> {
   const result = await pool.query<User>(`
     INSERT INTO users (email, name, password_hash)
     VALUES ($1, $2, $3)
+    ON CONFLICT (email) NO NOTHING
     RETURNING id, email, name, role, created_at AS "createdAt"
   `, [email, name, passwordHash])
 
-  return result.rows[0]
+  return result.rows[0] ?? null
 }
