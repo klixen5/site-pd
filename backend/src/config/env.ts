@@ -13,8 +13,15 @@ if (!databaseUrl?.trim()) {
   throw new Error('DATABASE_URL is required');
 }
 
+const sessionTtlSeconds = Number(process.env.SESSION_TTL_SECONDS)
+
+if (!Number.isInteger(sessionTtlSeconds) || sessionTtlSeconds <= 0) {
+  throw new Error('Invalid SESSION_TTL_SECONDS environment variable')
+}
+
 
 export const env = {
   port,
-  databaseUrl
+  databaseUrl,
+  sessionTtlSeconds
 }
