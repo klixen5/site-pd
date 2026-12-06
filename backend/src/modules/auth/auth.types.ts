@@ -20,3 +20,7 @@ export interface LoginResult {
   token: string
   expiresAt: Date
 }
+
+export interface AuthLocals {
+  user: User
+}
