@@ -36,7 +36,7 @@ export async function create({ email, name, passwordHash }: CreateUserData): Pro
   const result = await pool.query<User>(`
     INSERT INTO users (email, name, password_hash)
     VALUES ($1, $2, $3)
-    ON CONFLICT (email) NO NOTHING
+    ON CONFLICT (email) DO NOTHING
     RETURNING id, email, name, role, created_at AS "createdAt"
   `, [email, name, passwordHash])
 
