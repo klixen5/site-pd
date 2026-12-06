@@ -1,5 +1,5 @@
 import * as usersRepository from './users.repository.js'
-import type { User, CreateUserData } from './users.types.js'
+import type { User, CreateUserData, UserCredentials } from './users.types.js'
 import { AppError } from '../../shared/errors/AppError.js'
 
 
@@ -9,6 +9,10 @@ export async function findById(id: string): Promise<User | null> {
 
 export async function findByEmail(email: string): Promise<User | null> {
   return usersRepository.findByEmail(email)
+}
+
+export async function findCredentialsByEmail(email: string): Promise<UserCredentials | null> {
+  return usersRepository.findCredentialsByEmail(email)
 }
 
 export async function create(data: CreateUserData): Promise<User> {

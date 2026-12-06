@@ -1,5 +1,5 @@
 import { pool } from '../../db/pool.js'
-import type { User, CreateUserData } from './users.types.js'
+import type { User, CreateUserData, UserCredentials } from './users.types.js'
 
 
 export async function findById(id: string): Promise<User | null> {
@@ -23,6 +23,22 @@ export async function findByEmail(email: string): Promise<User | null> {
       id,
       email,
       name,
+      role,
+      created_at AS "createdAt"
+    FROM users
+    WHERE email = $1
+  `, [email])
+
+  return result.rows[0] ?? null
+}
+
+export async function findCredentialsByEmail(email: string): Promise<UserCredentials | null> {
+  const result = await pool.query<UserCredentials>(`
+    SELECT 
+      id,
+      email,
+      name,
+      password_hash AS "passwordHash",
       role,
       created_at AS "createdAt"
     FROM users

@@ -22,3 +22,7 @@ export interface CreateUserData {
   name: string
   passwordHash: string
 }
+
+export interface UserCredentials extends User {
+  passwordHash: string
+}
