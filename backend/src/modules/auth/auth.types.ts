@@ -1,3 +1,6 @@
+import type { User } from '../users/users.types.js'
+
+
 export interface Session {
   id: string
   userId: string
@@ -12,3 +15,8 @@ export interface CreateSessionData {
   expiresAt: Date
 }
 
+export interface LoginResult {
+  user: User
+  token: string
+  expiresAt: Date
+}
