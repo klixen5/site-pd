@@ -57,3 +57,8 @@ export async function authenticate(token: string): Promise<User> {
 
   return user
 }
+
+export async function logout(token: string): Promise<void> {
+  const tokenHash = hashToken(token)
+  return authRepository.deleteByTokenHash(tokenHash)
+}

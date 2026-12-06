@@ -34,3 +34,24 @@ export const login: RequestHandler<
 
   res.status(200).json(user)
 }
+
+export const logout: RequestHandler<
+  Record<string, string>,
+  void,
+  unknown
+> = async (req, res) => {
+  const token: unknown = req.cookies?.session
+
+  if (typeof token === 'string' && token.length > 0) {
+    await authService.logout(token)
+  }
+
+  res.clearCookie('session', {
+    httpOnly: true,
+    secure: env.nodeEnv === 'production',
+    sameSite: 'lax',
+    path: '/'
+  })
+
+  res.status(204).end()
+}
