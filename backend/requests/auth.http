@@ -33,3 +33,43 @@ Content-Type: application/json
     "name": " ",
     "password": "123"
 }
+
+### Successful login
+POST {{baseUrl}}/api/auth/login HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "testUser12345"
+}
+
+### Invalid password
+POST {{baseUrl}}/api/auth/login HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "invalid password"
+}
+
+### Nonexisting user
+POST {{baseUrl}}/api/auth/login HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+  "email": "unknown@example.com",
+  "password": "random"
+}
+
+### Invalid request data
+POST {{baseUrl}}/api/auth/login HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+  "email": "invalid",
+  "password": ""
+}
