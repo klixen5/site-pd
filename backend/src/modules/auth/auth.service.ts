@@ -40,3 +40,20 @@ export async function login(data: LoginData): Promise<LoginResult> {
 
   return { user, token, expiresAt }
 }
+
+export async function authenticate(token: string): Promise<User> {
+  const tokenHash = hashToken(token)
+  const session = await authRepository.findByTokenHash(tokenHash)
+
+  if (session === null || session.expiresAt.getTime() <= Date.now()) {
+    throw new AppError("UNAUTHENTICATED", "Invalid session");
+  }
+
+  const user = await usersService.findById(session.userId)
+
+  if (user === null) {
+    throw new AppError('UNAUTHENTICATED', 'Invalid session')
+  }
+
+  return user
+}
