@@ -1,10 +1,22 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
+import type { SubmitEvent } from 'react'
 import styles from './LoginPage.module.css'
 
 
 export function LoginPage() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+
   const emailId = useId()
   const passwordId = useId()
+
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    
+  }
 
   return (
     <div className={styles.login}>
@@ -22,7 +34,7 @@ export function LoginPage() {
             <p className={styles.description}>Охрана труда предприятия</p>
           </header>
 
-          <form className={styles.form}>
+          <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.field}>
               <label htmlFor={emailId}>Электронная почта</label>
               <input
@@ -33,6 +45,8 @@ export function LoginPage() {
                 autoComplete="username"
                 required
                 placeholder="example@mail.ru"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
               />
             </div>
 
@@ -46,10 +60,12 @@ export function LoginPage() {
                 autoComplete="current-password"
                 required
                 placeholder="Введите пароль"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
               />
             </div>
 
-            <button type="submit" className={styles.button}>
+            <button type="submit" className={styles.button} disabled={isLoading}>
               Войти
             </button>
           </form>
