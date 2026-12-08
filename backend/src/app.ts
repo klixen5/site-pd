@@ -11,6 +11,6 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use('/api/auth/', authRouter)
-app.use('/api/users', usersRouter)
+app.use('/api/users/', usersRouter)
 
 app.use(errorHandler)
