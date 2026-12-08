@@ -1,0 +1,16 @@
+:root {
+  --font-family-base: Inter, stysem-ui, sans-serif;
+
+  --color-primary: #345B91;
+  --color-primary-hover: #294875;
+  --color-primary-subtle: #EAF0F8;
+  --color-background: #F5F6F8;
+  --color-surface: #FFFFFF;
+  --color-border: #DDE2E8;
+  --color-text: #202833;
+  --color-text-muted: #626D7B;
+  --color-success: #287A50;
+  --color-success-subtle: #EAF5EE;
+  --color-danger: #B84040;
+  --color-danger-subtle: #FCEEEE;
+}
