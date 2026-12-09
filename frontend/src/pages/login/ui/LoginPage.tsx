@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { useNavigate, Link } from 'react-router'
 import { Brand } from '../../../shared/ui/Brand'
+import { Button } from '../../../shared/ui/Button'
 import { login } from '../api/login'
 import { ApiError } from '../../../shared/api'
 import styles from './LoginPage.module.css'
@@ -92,9 +93,9 @@ export function LoginPage() {
 
             {error && <div className={styles.error}>{error}</div>}
 
-            <button type="submit" className={styles.button} disabled={isLoading}>
+            <Button variant="primary" type="submit" disabled={isLoading}>
               {isLoading ? 'Вход...' : 'Войти'}
-            </button>
+            </Button>
           </form>
 
           <div className={styles.registration}>

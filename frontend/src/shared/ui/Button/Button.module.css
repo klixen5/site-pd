@@ -1,0 +1,16 @@
+.button {
+  height: 44px;
+  padding: 8px 16px;
+
+  color: var(--color-surface);
+
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--color-primary-hover);
+}
