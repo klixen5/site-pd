@@ -1,8 +1,9 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { useNavigate, Link } from 'react-router'
 import { Brand } from '../../../shared/ui/Brand'
 import { Button } from '../../../shared/ui/Button'
+import { Input } from '../../../shared/ui/Input'
 import { login } from '../api/login'
 import { ApiError } from '../../../shared/api'
 import styles from './LoginPage.module.css'
@@ -15,9 +16,6 @@ export function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
 
   const navigate = useNavigate()
-
-  const emailId = useId()
-  const passwordId = useId()
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -56,35 +54,31 @@ export function LoginPage() {
 
           <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.field}>
-              <label htmlFor={emailId}>Электронная почта</label>
-              <input
-                id={emailId}
-                className={styles.input}
+              <Input
+                label="Электронная почта"
                 name="email"
                 type="email"
                 autoComplete="username"
                 required
                 placeholder="example@mail.ru"
                 value={email}
-                onChange={e => {
-                  setError(null)
-                  setEmail(e.target.value)
+                onChange={(e) => {
+                  setError(null);
+                  setEmail(e.target.value);
                 }}
               />
             </div>
 
             <div className={styles.field}>
-              <label htmlFor={passwordId}>Пароль</label>
-              <input
-                id={passwordId}
-                className={styles.input}
+              <Input
+                label="Пароль"
                 name="password"
                 type="password"
                 autoComplete="current-password"
                 required
                 placeholder="Введите пароль"
                 value={password}
-                onChange={e => {
+                onChange={(e) => {
                   setError(null)
                   setPassword(e.target.value)
                 }}
@@ -94,7 +88,7 @@ export function LoginPage() {
             {error && <div className={styles.error}>{error}</div>}
 
             <Button variant="primary" type="submit" disabled={isLoading}>
-              {isLoading ? 'Вход...' : 'Войти'}
+              {isLoading ? "Вход..." : "Войти"}
             </Button>
           </form>
 
@@ -111,7 +105,9 @@ export function LoginPage() {
 
       <footer className={styles.footer}>
         <p className={styles.copyright}>@ 2026 Московский Политех</p>
-        <a href="#" className={styles.contacts}>Контакты</a>
+        <a href="#" className={styles.contacts}>
+          Контакты
+        </a>
       </footer>
     </div>
   );
