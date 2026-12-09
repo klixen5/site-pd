@@ -1,6 +1,6 @@
-import { LoginPage } from "../pages/login"
+import { AppRouter } from './router/AppRouter'
 
 
 export default function App() {
-  return <LoginPage />
+  return <AppRouter />
 }
