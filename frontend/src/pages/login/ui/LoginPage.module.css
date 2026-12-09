@@ -5,6 +5,10 @@
   min-height: 100dvh;
 }
 
+.header {
+  padding: 18px 32px;
+}
+
 .main {
   flex-grow: 1;
   display: flex;
