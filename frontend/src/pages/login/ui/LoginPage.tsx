@@ -1,5 +1,7 @@
 import { useId, useState } from 'react'
 import type { SubmitEvent } from 'react'
+import { login } from '../api/login'
+import { ApiError } from '../../../shared/api'
 import styles from './LoginPage.module.css'
 
 
@@ -15,6 +17,20 @@ export function LoginPage() {
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
 
+    setError(null)
+    setIsLoading(true)
+
+    try {
+      const user = await login({ email, password })
+    } catch (e: unknown) {
+      if (e instanceof ApiError) {
+        setError('Неверная почта или пароль')
+      } else {
+        setError('Не удалось выполнить вход. Попробуйте позже')
+      }
+    } finally {
+      setIsLoading(false)
+    }
     
   }
 
@@ -46,7 +62,10 @@ export function LoginPage() {
                 required
                 placeholder="example@mail.ru"
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={e => {
+                  setError(null)
+                  setEmail(e.target.value)
+                }}
               />
             </div>
 
@@ -61,12 +80,17 @@ export function LoginPage() {
                 required
                 placeholder="Введите пароль"
                 value={password}
-                onChange={e => setPassword(e.target.value)}
+                onChange={e => {
+                  setError(null)
+                  setPassword(e.target.value)
+                }}
               />
             </div>
 
+            {error && <div className={styles.error}>{error}</div>}
+
             <button type="submit" className={styles.button} disabled={isLoading}>
-              Войти
+              {isLoading ? 'Вход...' : 'Войти'}
             </button>
           </form>
 

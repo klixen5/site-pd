@@ -109,6 +109,21 @@
   color: var(--color-text-muted);
 }
 
+.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  height: 44px;
+  padding: 8px 12px;
+
+  font-size: 14px;
+  color: var(--color-danger);
+
+  background-color: var(--color-danger-subtle);
+  border-radius: 8px;
+}
+
 .button {
   height: 44px;
   padding: 8px 16px;
@@ -149,6 +164,7 @@
 }
 
 .link:hover {
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
@@ -172,6 +188,7 @@
 }
 
 .contacts:hover {
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
