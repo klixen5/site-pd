@@ -8,7 +8,7 @@ export interface LoginData {
 }
 
 export async function login({ email, password }: LoginData): Promise<User> {
-  const response = await request<User>('/api/login', {
+  const response = await request<User>('/api/auth/login', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
