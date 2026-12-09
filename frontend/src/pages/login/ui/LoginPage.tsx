@@ -1,5 +1,7 @@
 import { useId, useState } from 'react'
 import type { SubmitEvent } from 'react'
+import { useNavigate, Link } from 'react-router'
+import { Brand } from '../../../shared/ui/Brand'
 import { login } from '../api/login'
 import { ApiError } from '../../../shared/api'
 import styles from './LoginPage.module.css'
@@ -10,6 +12,8 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+
+  const navigate = useNavigate()
 
   const emailId = useId()
   const passwordId = useId()
@@ -22,8 +26,11 @@ export function LoginPage() {
 
     try {
       const user = await login({ email, password })
+
+      navigate('/', { replace: true })
     } catch (e: unknown) {
       if (e instanceof ApiError) {
+        console.error(e.status)
         setError('Неверная почта или пароль')
       } else {
         setError('Не удалось выполнить вход. Попробуйте позже')
@@ -37,11 +44,7 @@ export function LoginPage() {
   return (
     <div className={styles.login}>
       <header className={styles.header}>
-        <div className={styles.brandMark}>ОТ</div>
-        <div className={styles.brand}>
-          <p className={styles.name}>Охрана труда</p>
-          <p className={styles.university}>Московский Политех</p>
-        </div>
+        <Brand />
       </header>
       <main className={styles.main}>
         <div className={styles.loginCard}>
@@ -97,9 +100,9 @@ export function LoginPage() {
           <div className={styles.registration}>
             <p className={styles.hint}>
               Нет аккаунта?{" "}
-              <a href="#" className={styles.link}>
+              <Link to="/register" className={styles.link}>
                 Зарегистрироваться
-              </a>
+              </Link>
             </p>
           </div>
         </div>
