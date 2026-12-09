@@ -18,7 +18,7 @@ export function Button({
     <button 
       {...props}
       type={type}
-      className={[styles.button, styles[variant], className].filter(Boolean).join('')}
+      className={[styles.button, styles[variant], className].filter(Boolean).join(' ')}
     >
       {children}
     </button>
