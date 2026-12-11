@@ -1,0 +1,32 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 24px 48px;
+}
+
+.copyright {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.contacts {
+  font-size: 14px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.contacts:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .footer {
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 24px;
+  }
+}

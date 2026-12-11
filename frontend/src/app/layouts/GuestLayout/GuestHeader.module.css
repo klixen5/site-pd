@@ -1,0 +1,9 @@
+.header {
+  padding: 18px 32px;
+}
+
+@media (max-width: 500px) {
+  .header {
+    padding: 24px;
+  }
+}
