@@ -1,0 +1,93 @@
+.registerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  max-width: 480px;
+  width: 100%;
+  padding: 32px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  height: 44px;
+  padding: 8px 12px;
+
+  font-size: 14px;
+  color: var(--color-danger);
+
+  background-color: var(--color-danger-subtle);
+  border-radius: 8px;
+}
+
+.login {
+  height: 44px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+
+  font-size: 14px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.hint {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .registerCard {
+    padding: 24px;
+
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+}
