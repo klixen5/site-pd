@@ -11,5 +11,11 @@ export async function request<T>(
     throw new ApiError(response.status);
   }
 
-  return response.json();
+  const body = await response.text()
+
+  if (body === '') {
+    return undefined as T
+  }
+
+  return JSON.parse(body) as T
 }
