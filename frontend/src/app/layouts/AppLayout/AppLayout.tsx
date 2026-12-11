@@ -5,9 +5,9 @@ import styles from './AppLayout.module.css'
 
 export function AppLayout() {
   return(
-    <div>
+    <div className={styles.layout}>
       <AppHeader />
-      <main>
+      <main className={styles.main}>
         <Outlet />
       </main>
     </div>
