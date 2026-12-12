@@ -21,7 +21,7 @@ export async function findByTokenHash(tokenHash: string): Promise<Session | null
   const result = await pool.query<Session>(`
     SELECT
       id,
-      user_id AS userId,
+      user_id AS "userId",
       token_hash AS "tokenHash",
       created_at AS "createdAt",
       expires_at AS "expiresAt"
