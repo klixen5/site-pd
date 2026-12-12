@@ -1,3 +1,4 @@
+import { InvalidTest } from '../domain/testing.js'
 import { ZodError } from 'zod'
 import type { ErrorRequestHandler } from 'express'
 import { AppError, type ErrorCode } from '../application/AppError.js'
@@ -22,6 +23,13 @@ export const errorHandler: ErrorRequestHandler<Record<string, string>, ErrorResp
     return
   }
 
+  if (err instanceof InvalidTest) err = new AppError('VALIDATION_ERROR', err.message)
+  if (err && typeof err === 'object' && 'status' in err && err.status === 413) {
+    res
+      .status(413)
+      .json({ error: { code: 'VALIDATION_ERROR', message: 'Слишком большой файл или запрос' } })
+    return
+  }
   if (err instanceof AppError) {
     const status = errorStatuses[err.code]
 
