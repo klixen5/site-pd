@@ -32,7 +32,9 @@ test(
     const user = { email: name + '@example.com', name, password: randomUUID() }
     assert.equal((await send('/users/me')).status, 401)
     assert.equal((await send('/auth/register', user)).status, 201)
+    assert.equal((await send('/auth/login', { ...user, password: 'wrong' })).status, 401)
     const login = await send('/auth/login', user)
+    assert.equal(login.status, 200)
     cookie = login.headers.get('set-cookie')!.split(';')[0]
     assert.equal((await send('/users/me')).status, 200)
     const draft = {
@@ -53,6 +55,18 @@ test(
     }
     assert.equal((await send('/tests', draft)).status, 403)
     await pool.query("UPDATE users SET role='admin' WHERE email=$1", [user.email])
+    const pdf = Buffer.from('%PDF-1.7 sample')
+    const upload = await fetch(
+      base + '/documents?title=Guide&section=trainings&category=Safety&filename=guide.pdf',
+      { method: 'POST', headers: { cookie, 'content-type': 'application/pdf' }, body: pdf },
+    )
+    assert.equal(upload.status, 201)
+    const file = base + '/documents/' + (await upload.json()).id
+    assert.deepEqual(
+      Buffer.from(await (await fetch(file + '/file', { headers: { cookie } })).arrayBuffer()),
+      pdf,
+    )
+    assert.equal((await fetch(file, { method: 'DELETE', headers: { cookie } })).status, 204)
     const quiz = await (await send('/tests', draft)).json()
     const start = () => send('/tests/' + quiz.id + '/attempts', {}).then((r) => r.json())
     const a = await start()
@@ -60,6 +74,12 @@ test(
     assert.ok(a.id)
     const q = a.questions[0]
     assert.ok(!('correct' in q.options[0]))
+    const edit = await fetch(base + '/tests/' + quiz.id, {
+      method: 'PUT',
+      headers: { cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ ...draft, title: 'Changed' }),
+    })
+    assert.equal(edit.status, 200)
     const submit = () =>
       send('/attempts/' + a.id + '/submit', {
         answers: [{ questionId: q.id, optionIds: [q.options[0].id] }],
@@ -69,6 +89,10 @@ test(
       [200, 409],
     )
     assert.equal((await (await send('/attempts/' + a.id + '/result')).json()).score, 100)
-    assert.equal((await (await send('/attempts')).json()).length, 1)
+    const history = await (await send('/attempts')).json()
+    assert.equal(history.length, 1)
+    assert.equal(history[0].title, name)
+    assert.equal((await send('/auth/logout', {})).status, 204)
+    assert.equal((await send('/users/me')).status, 401)
   },
 )

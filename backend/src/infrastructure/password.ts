@@ -11,7 +11,7 @@ export async function hashPassword(password: string): Promise<string> {
   return hash
 }
 
-export async function verifyPassword(password: string, passwordHash: string): Promise<boolean> {
+export async function verifyPassword(passwordHash: string, password: string): Promise<boolean> {
   const isValid = await argon2.verify(passwordHash, password)
   return isValid
 }
