@@ -1,0 +1,27 @@
+@api = http://localhost:3000/api
+@testId = 1
+@attemptId = 1
+
+### Войдите через auth.http с сохранением cookie
+GET {{api}}/tests
+
+### Создать попытку или продолжить открытую
+POST {{api}}/tests/{{testId}}/attempts
+
+### Подставьте id из предыдущего ответа
+GET {{api}}/attempts/{{attemptId}}
+
+### Подставьте идентификаторы из questions и options
+POST {{api}}/attempts/{{attemptId}}/submit
+Content-Type: application/json
+
+{"answers":[{"questionId":"1","optionIds":["1"]}]}
+
+### Разбор
+GET {{api}}/attempts/{{attemptId}}/result
+
+### История
+GET {{api}}/attempts
+
+### Файлы
+GET {{api}}/documents
