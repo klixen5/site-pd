@@ -1,3 +1,4 @@
+import { AdminPage } from '../../pages/admin'
 import { AttemptPage } from '../../pages/attempt'
 import { Routes, Route } from 'react-router'
 import { GuestLayout } from '../layouts/GuestLayout'
@@ -24,6 +25,21 @@ export function AppRouter() {
         <Route path="/documents" element={<DocumentsPage />} />
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/new" element={<AdminPage view="editor" />} />
+        <Route path="/admin/edit/:id" element={<AdminPage view="editor" />} />
+        <Route path="/admin/upload" element={<AdminPage view="upload" />} />
+        <Route
+          path="*"
+          element={
+            <p>
+              Страница не найдена.{' '}
+              <a className="link" href="/">
+                На главную
+              </a>
+            </p>
+          }
+        />
       </Route>
       <Route element={<GuestLayout />}>
         <Route path="/login" element={<LoginPage />} />

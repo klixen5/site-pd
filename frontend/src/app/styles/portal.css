@@ -217,3 +217,12 @@ input[type='checkbox'] {
     gap: 10px;
   }
 }
+.answer-edit {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 28px minmax(0, 1fr) 40px;
+}
+.editor fieldset {
+  min-inline-size: 0;
+}
