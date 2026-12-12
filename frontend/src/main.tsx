@@ -14,3 +14,4 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 )
+import './app/styles/portal.css'

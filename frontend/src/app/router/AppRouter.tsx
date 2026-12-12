@@ -5,11 +5,10 @@ import { LoginPage } from '../../pages/login'
 import { RegisterPage } from '../../pages/register'
 import { HomePage } from '../../pages/home'
 import { TestsPage } from '../../pages/tests'
-import { MaterialsPage } from '../../pages/materials'
+
 import { DocumentsPage } from '../../pages/documents'
 import { ResultsPage } from '../../pages/results'
 import { ProfilePage } from '../../pages/profile'
-
 
 export function AppRouter() {
   return (
@@ -17,7 +16,7 @@ export function AppRouter() {
       <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/tests" element={<TestsPage />} />
-        <Route path="/materials" element={<MaterialsPage />} />
+        <Route path="/materials" element={<DocumentsPage materials />} />
         <Route path="/documents" element={<DocumentsPage />} />
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
@@ -27,5 +26,5 @@ export function AppRouter() {
         <Route path="/register" element={<RegisterPage />} />
       </Route>
     </Routes>
-  );
+  )
 }

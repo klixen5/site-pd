@@ -1,17 +1,16 @@
-import { Outlet } from 'react-router'
+import { Navigate, Outlet } from 'react-router'
 import { AppHeader } from '../../../widgets/appHeader'
 import { useAuth } from '../../../entities/user'
 import styles from './AppLayout.module.css'
-
 
 export function AppLayout() {
   const { user } = useAuth()
 
   if (user === null) {
-    return <h1>Вход не выполнен</h1>
+    return <Navigate to="/login" replace />
   }
 
-  return(
+  return (
     <div className={styles.layout}>
       <AppHeader user={user} />
       <main className={styles.main}>
