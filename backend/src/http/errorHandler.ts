@@ -1,22 +1,21 @@
 import { ZodError } from 'zod'
 import type { ErrorRequestHandler } from 'express'
-import { AppError, type ErrorCode } from '../errors/AppError.js'
-import type { ErrorResponse } from '../contracts/errorResponse.js'
-
+import { AppError, type ErrorCode } from '../application/AppError.js'
+import type { ErrorResponse } from './errorResponse.js'
 
 const errorStatuses: Record<ErrorCode, number> = {
   VALIDATION_ERROR: 400,
   UNAUTHENTICATED: 401,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
-  CONFLICT: 409
+  CONFLICT: 409,
 }
 
 export const errorHandler: ErrorRequestHandler<Record<string, string>, ErrorResponse> = (
   err: unknown,
   req,
   res,
-  next
+  next,
 ) => {
   if (res.headersSent) {
     next(err)
@@ -29,51 +28,47 @@ export const errorHandler: ErrorRequestHandler<Record<string, string>, ErrorResp
     res.status(status).json({
       error: {
         code: err.code,
-        message: err.message
-      }
+        message: err.message,
+      },
     })
 
     return
   }
 
-  if (
-    err instanceof SyntaxError &&
-    "type" in err &&
-    err.type === "entity.parse.failed"
-  ) {
+  if (err instanceof SyntaxError && 'type' in err && err.type === 'entity.parse.failed') {
     res.status(400).json({
       error: {
         code: 'VALIDATION_ERROR',
-        message: 'Invalid JSON body'
-      }
+        message: 'Invalid JSON body',
+      },
     })
 
     return
   }
 
   if (err instanceof ZodError) {
-    const details = err.issues.map(issue => ({
-      path: issue.path.map(key => typeof key === 'symbol' ? String(key) : key),
-      message: issue.message
+    const details = err.issues.map((issue) => ({
+      path: issue.path.map((key) => (typeof key === 'symbol' ? String(key) : key)),
+      message: issue.message,
     }))
 
     res.status(400).json({
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid request data',
-        details
-      }
+        details,
+      },
     })
 
     return
   }
-  
-  console.error(err);
+
+  console.error(err)
 
   res.status(500).json({
     error: {
       code: 'INTERNAL_ERROR',
-      message: 'Internal server error'
-    }
+      message: 'Internal server error',
+    },
   })
 }

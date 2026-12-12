@@ -1,5 +1,4 @@
-import type { ErrorCode } from '../errors/AppError.js'
-
+import type { ErrorCode } from '../application/AppError.js'
 
 export interface ErrorResponse {
   error: {

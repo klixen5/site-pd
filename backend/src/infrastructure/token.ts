@@ -1,8 +1,7 @@
 import { randomBytes, createHash } from 'node:crypto'
 
-
 export function generateToken(): string {
-  return randomBytes(32).toString("hex")
+  return randomBytes(32).toString('hex')
 }
 
 export function hashToken(token: string): string {

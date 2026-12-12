@@ -8,9 +8,9 @@ export class AppError extends Error {
   }
 }
 
-export type ErrorCode = 
+export type ErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHENTICATED'
   | 'FORBIDDEN'
   | 'NOT_FOUND'
-  | 'CONFLICT' 
+  | 'CONFLICT'

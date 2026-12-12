@@ -1,16 +1,9 @@
-import express from 'express'
-import cookieParser from 'cookie-parser'
-import { errorHandler } from './shared/middleware/errorHandler.js'
-import { authRouter } from './modules/auth/auth.routes.js'
-import { usersRouter } from './modules/users/users.routes.js'
+import { identity } from './application/identity.js'
+import { accounts } from './infrastructure/accounts.js'
+import * as passwords from './infrastructure/password.js'
+import * as tokens from './infrastructure/token.js'
+import { createApi } from './http/api.js'
+import { env } from './config/env.js'
 
-
-export const app = express()
-
-app.use(express.json())
-app.use(cookieParser())
-
-app.use('/api/auth/', authRouter)
-app.use('/api/users/', usersRouter)
-
-app.use(errorHandler)
+const auth = identity(accounts, { ...passwords, ...tokens }, env.sessionTtlSeconds)
+export const app = createApi(auth, env.nodeEnv === 'production', [])
