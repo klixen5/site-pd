@@ -1,3 +1,4 @@
+import { AttemptPage } from '../../pages/attempt'
 import { Routes, Route } from 'react-router'
 import { GuestLayout } from '../layouts/GuestLayout'
 import { AppLayout } from '../layouts/AppLayout'
@@ -16,6 +17,9 @@ export function AppRouter() {
       <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/tests" element={<TestsPage />} />
+        <Route path="/tests/:id" element={<TestsPage />} />
+        <Route path="/attempts/:id" element={<AttemptPage />} />
+        <Route path="/results/:id" element={<ResultsPage />} />
         <Route path="/materials" element={<DocumentsPage materials />} />
         <Route path="/documents" element={<DocumentsPage />} />
         <Route path="/results" element={<ResultsPage />} />

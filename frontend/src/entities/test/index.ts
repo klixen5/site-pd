@@ -14,7 +14,7 @@ export interface Question {
 }
 export interface Attempt {
   id: string
-  test: Summary
+  test: Omit<Summary, 'questionsCount'>
   questions: Question[]
   completedAt: string | null
 }
@@ -30,7 +30,7 @@ export interface Result extends HistoryItem {
   correctAnswers: number
   totalQuestions: number
   passingScore: number
-  review: (Question & {
+  review: (Omit<Question, 'options'> & {
     selected: string[]
     right: boolean
     options: { id: string; text: string; correct: boolean }[]
