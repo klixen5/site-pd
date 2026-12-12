@@ -27,11 +27,14 @@ const snapshotSql = `SELECT t.id,t.title,t.description,t.passing_score AS "passi
  FROM questions q WHERE q.test_id=t.id),'[]'::jsonb) AS questions
  FROM tests t JOIN test_categories c ON c.id=t.category_id WHERE t.id=$1 AND NOT t.archived`
 export const learningStore: LearningStore = {
-  async list() {
+  async list(id) {
     return (
-      await pool.query<Summary>(`SELECT t.id,t.title,t.description,t.passing_score AS "passingScore",c.name AS category,
+      await pool.query<Summary>(
+        `SELECT t.id,t.title,t.description,t.passing_score AS "passingScore",c.name AS category,
  count(q.id)::int AS "questionsCount" FROM tests t JOIN test_categories c ON c.id=t.category_id LEFT JOIN questions q ON q.test_id=t.id
- WHERE NOT t.archived GROUP BY t.id,c.name ORDER BY t.id DESC`)
+ WHERE NOT t.archived AND ($1::bigint IS NULL OR t.id=$1) GROUP BY t.id,c.name ORDER BY t.id DESC`,
+        [id ?? null],
+      )
     ).rows
   },
   async load(id) {

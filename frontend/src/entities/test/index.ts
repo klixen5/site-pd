@@ -27,6 +27,7 @@ export interface HistoryItem {
   completedAt: string
 }
 export interface Result extends HistoryItem {
+  canRetry: boolean
   correctAnswers: number
   totalQuestions: number
   passingScore: number

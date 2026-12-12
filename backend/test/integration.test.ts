@@ -90,6 +90,13 @@ test(
     )
     assert.equal((await (await send('/attempts/' + a.id + '/result')).json()).score, 100)
     const history = await (await send('/attempts')).json()
+    const endpoint = base + '/tests/' + quiz.id
+    assert.equal((await fetch(endpoint, { headers: { cookie } })).status, 200)
+    assert.equal((await fetch(endpoint, { headers: { cookie }, method: 'DELETE' })).status, 204)
+    assert.equal((await fetch(endpoint, { headers: { cookie } })).status, 404)
+    const archived = await (await send('/attempts/' + a.id + '/result')).json()
+    assert.equal(archived.canRetry, false)
+    assert.equal(archived.score, 100)
     assert.equal(history.length, 1)
     assert.equal(history[0].title, name)
     assert.equal((await send('/auth/logout', {})).status, 204)

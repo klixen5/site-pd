@@ -55,7 +55,7 @@ export function createApi(
     res.json(res.locals.user)
   })
   for (const router of protectedRoutes) app.use('/api', router)
-  app.use(() => {
+  app.use('/api', () => {
     throw new AppError('NOT_FOUND', 'Маршрут не найден')
   })
   app.use(errorHandler)

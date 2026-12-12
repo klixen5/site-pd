@@ -34,7 +34,7 @@ export interface Result {
   completedAt: Date
 }
 export interface LearningStore {
-  list(): Promise<Summary[]>
+  list(id?: string): Promise<Summary[]>
   load(id: string): Promise<Snapshot | undefined>
   save(data: TestDraft, id?: string): Promise<string>
   archive(id: string): Promise<boolean>
@@ -71,7 +71,7 @@ export function learning(store: LearningStore) {
   return {
     list: () => store.list(),
     async details(id: string) {
-      return found((await store.list()).find((t) => t.id === id))
+      return found((await store.list(id))[0])
     },
     async edit(user: User, id: string) {
       requireAdmin(user)
@@ -101,7 +101,8 @@ export function learning(store: LearningStore) {
       return result(completed)
     },
     async result(user: User, id: string) {
-      return result(found(await store.find(user.id, id)))
+      const record = result(found(await store.find(user.id, id)))
+      return { ...record, canRetry: (await store.list(record.testId)).length > 0 }
     },
     history: (user: User) => store.history(user.id),
   }

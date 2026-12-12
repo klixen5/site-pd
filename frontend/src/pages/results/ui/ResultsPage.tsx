@@ -67,9 +67,11 @@ function Details({ data: r }: { data: Result }) {
           <Link className="secondary" to="/results">
             Мои результаты
           </Link>
-          <Link className="link" to={'/tests/' + r.testId}>
-            Пройти ещё раз
-          </Link>
+          {r.canRetry && (
+            <Link className="link" to={'/tests/' + r.testId}>
+              Пройти ещё раз
+            </Link>
+          )}
         </div>
       </article>
       <h2 className="subheading">Разбор ответов</h2>
