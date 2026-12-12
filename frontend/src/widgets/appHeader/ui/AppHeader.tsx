@@ -1,10 +1,15 @@
 import { Brand } from '../../../shared/ui/Brand'
 import { UserInfo } from './UserInfo'
+import type { User } from '../../../entities/user'
 import menuIcon from '../../../shared/assets/icons/menu-button.svg'
 import styles from './AppHeader.module.css'
 
 
-export function AppHeader() {
+interface AppHeaderProps {
+  user: User
+}
+
+export function AppHeader({ user }: AppHeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.headerLeft}>
@@ -14,7 +19,7 @@ export function AppHeader() {
         />
         <Brand />
       </div>
-      <UserInfo name='Николай' role='user' />
+      <UserInfo name={user.name} role={user.role} />
     </header>
   )
 }

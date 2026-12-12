@@ -5,6 +5,7 @@ import { Button } from "../../../shared/ui/Button";
 import { Input } from "../../../shared/ui/Input";
 import { login } from "../api/login";
 import { ApiError } from "../../../shared/api";
+import { useAuth } from "../../../entities/user";
 import styles from "./LoginPage.module.css";
 
 
@@ -13,6 +14,7 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const { setUser } = useAuth()
 
   const navigate = useNavigate();
 
@@ -25,6 +27,7 @@ export function LoginPage() {
     try {
       const user = await login({ email, password });
 
+      setUser(user)
       navigate("/", { replace: true });
     } catch (e: unknown) {
       if (e instanceof ApiError) {
