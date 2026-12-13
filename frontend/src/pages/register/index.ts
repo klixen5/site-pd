@@ -1,1 +1,1 @@
-export { RegisterPage } from './ui/RegisterPage'
+export { RegisterForm as RegisterPage } from '@/features/register'

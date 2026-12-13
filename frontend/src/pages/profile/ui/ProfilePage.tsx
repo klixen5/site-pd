@@ -1,9 +1,8 @@
-import { useAuth } from '../../../entities/user'
-import { send } from '../../../shared/api'
-import { useAction } from '../../../shared/ui/Async'
+import { useAuth } from '@/entities/user'
+import { Logout } from '@/features/logout'
+
 export function ProfilePage() {
-  const { user, setUser } = useAuth()
-  const { run, error, pending } = useAction()
+  const { user } = useAuth()
   if (!user) return null
   return (
     <section className="stack">
@@ -19,19 +18,7 @@ export function ProfilePage() {
           <p className="subheading">{value}</p>
         </div>
       ))}
-      {error}
-      <button
-        className="action"
-        disabled={pending}
-        onClick={() =>
-          run(async () => {
-            await send('/api/auth/logout')
-            setUser(null)
-          })
-        }
-      >
-        Выйти из аккаунта
-      </button>
+      <Logout />
     </section>
   )
 }

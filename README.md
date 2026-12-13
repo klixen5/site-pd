@@ -44,6 +44,7 @@ UPDATE users SET role = 'admin' WHERE email = 'admin@example.com' RETURNING id, 
 
 ```sh
 npm test --prefix backend
+node --test frontend/test/*.test.mjs
 npm run build --prefix backend
 npm run lint --prefix frontend
 npm run build --prefix frontend
@@ -61,4 +62,4 @@ DATABASE_URL="$TEST_DATABASE_URL" npm run migrate up
 npm test
 ```
 
-Без TEST_DATABASE_URL выполняются только модульные тесты.
+Без TEST_DATABASE_URL выполняются модульные тесты и проверки импортов.

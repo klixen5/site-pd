@@ -1,17 +1,22 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { AuthContext, type User } from '../../../entities/user'
-import { request, ApiError } from '../../../shared/api'
+import { AuthContext, userApi, type User } from '@/entities/user'
+import { clearLists, ApiError } from '@/shared/api'
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+  const [user, updateUser] = useState<User | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
+  function setUser(value: User | null) {
+    clearLists()
+    updateUser(value)
+  }
   useEffect(() => {
     const controller = new AbortController()
     function reset() {
       setUser(null)
     }
     window.addEventListener('session-expired', reset)
-    request<User>('/api/users/me', { signal: controller.signal })
+    userApi.current(controller.signal)
       .then((value) => {
+        if (controller.signal.aborted) return
         setUser(value)
         setState('ready')
       })

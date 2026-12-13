@@ -1,16 +1,16 @@
-import { AdminPage } from '../../pages/admin'
-import { AttemptPage } from '../../pages/attempt'
+import { AdminPage } from '@/pages/admin'
+import { AttemptPage } from '@/pages/attempt'
 import { Routes, Route } from 'react-router'
 import { GuestLayout } from '../layouts/GuestLayout'
 import { AppLayout } from '../layouts/AppLayout'
-import { LoginPage } from '../../pages/login'
-import { RegisterPage } from '../../pages/register'
-import { HomePage } from '../../pages/home'
-import { TestsPage } from '../../pages/tests'
+import { LoginPage } from '@/pages/login'
+import { RegisterPage } from '@/pages/register'
+import { HomePage } from '@/pages/home'
+import { TestsPage } from '@/pages/tests'
 
-import { DocumentsPage } from '../../pages/documents'
-import { ResultsPage } from '../../pages/results'
-import { ProfilePage } from '../../pages/profile'
+import { DocumentsPage } from '@/pages/documents'
+import { ResultsPage } from '@/pages/results'
+import { ProfilePage } from '@/pages/profile'
 
 export function AppRouter() {
   return (

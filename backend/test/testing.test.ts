@@ -1,3 +1,4 @@
+import { attempts } from '../src/modules/testing/application/attempts.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
@@ -6,8 +7,9 @@ import {
   validateTest,
   InvalidTest,
   type Snapshot,
-} from '../src/domain/testing.ts'
-import { learning, type LearningStore } from '../src/application/learning.ts'
+} from '../src/modules/testing/domain/testing.ts'
+import { catalog } from '../src/modules/testing/application/catalog.ts'
+import type { AttemptRepository, TestRepository } from '../src/modules/testing/application/ports.ts'
 const question = {
   id: '1',
   type: 'multiple' as const,
@@ -54,8 +56,27 @@ test('rounded display does not affect the threshold', () => {
   assert.equal(result.passed, false)
 })
 test('non-admin cannot load answer keys or publish', async () => {
-  const api = learning({} as LearningStore)
+  const api = catalog({} as TestRepository)
   const user = { id: '1', role: 'user' as const, email: '', name: '', createdAt: new Date() }
   await assert.rejects(api.edit(user, '1'), { code: 'FORBIDDEN' })
   await assert.rejects(api.save(user, quiz), { code: 'FORBIDDEN' })
+})
+
+test('attempt access is scoped to the current user and rejects repeat submission', async () => {
+  const user = { id: '42', role: 'user' as const }
+  const row = {
+    id: '17', snapshot: quiz, startedAt: new Date(), completedAt: new Date(), answers: [],
+  }
+  const store: AttemptRepository = {
+    async start() { return row },
+    async find(uid, id) { return uid === user.id && id === row.id ? row : undefined },
+    async finish(uid, id, _answers, evaluate) {
+      evaluate(await this.find(uid, id))
+      return row
+    },
+  }
+  const api = attempts(store)
+  await assert.rejects(api.attempt({ ...user, id: '43' }, row.id), { code: 'NOT_FOUND' })
+  await assert.rejects(api.submit(user, row.id, []), { code: 'CONFLICT' })
+  assert.ok(!('correct' in (await api.attempt(user, row.id)).questions[0].options[0]))
 })

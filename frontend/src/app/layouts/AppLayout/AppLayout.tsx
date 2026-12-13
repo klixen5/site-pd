@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router'
-import { AppHeader } from '../../../widgets/appHeader'
-import { useAuth } from '../../../entities/user'
+import { AppHeader } from '@/widgets/app-header'
+import { useAuth } from '@/entities/user'
 import styles from './AppLayout.module.css'
 
 export function AppLayout() {

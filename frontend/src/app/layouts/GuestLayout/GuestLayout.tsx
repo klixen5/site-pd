@@ -1,4 +1,4 @@
-import { useAuth } from '../../../entities/user'
+import { useAuth } from '@/entities/user'
 import { Navigate, Outlet } from 'react-router'
 import { GuestHeader } from './GuestHeader'
 import { GuestFooter } from './GuestFooter'

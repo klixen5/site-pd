@@ -1,7 +1,2 @@
-export interface DocumentItem {
-  id: string
-  title: string
-  category: string
-  section: 'trainings' | 'documents'
-  filename: string
-}
+export type * from './model/types'
+export { documentApi } from './api/documentApi'

@@ -1,53 +1,18 @@
 import { Link, useParams } from 'react-router'
-import type { HistoryItem, Result } from '../../../entities/test'
-import { Resource } from '../../../shared/ui/Async'
-const date = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeStyle: 'short' })
+import { resultApi, type Result } from '@/entities/result'
+import { Resource } from '@/shared/ui/Async'
+import { ResultsHistory } from '@/widgets/results-history'
+
 export function ResultsPage() {
   const { id } = useParams()
-  if (id)
-    return (
-      <Resource<Result> path={'/api/attempts/' + id + '/result'}>
-        {(result) => <Details data={result} />}
-      </Resource>
-    )
+  if (!id) return <ResultsHistory />
   return (
-    <section className="stack">
-      <h1 className="heading">Мои результаты</h1>
-      <p className="muted">История завершённых попыток.</p>
-      <Resource<HistoryItem[]> path="/api/attempts">
-        {(history) =>
-          history.length ? (
-            history.map((item, i) => (
-              <article key={item.attemptId ?? 'old' + i} className="panel row">
-                <div>
-                  <h2 className="subheading">{item.title}</h2>
-                  <p className="muted">{date.format(new Date(item.completedAt))}</p>
-                </div>
-                <div className="actions">
-                  <span className={item.passed ? 'success' : 'failure'}>
-                    {item.score}% · {item.passed ? 'Сдан' : 'Не сдан'}
-                  </span>
-                  {item.attemptId && (
-                    <Link className="link" to={'/results/' + item.attemptId}>
-                      Подробнее
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))
-          ) : (
-            <div className="panel stack">
-              Здесь появятся результаты ваших тестов.
-              <Link className="action" to="/tests">
-                Перейти к тестам
-              </Link>
-            </div>
-          )
-        }
-      </Resource>
-    </section>
+    <Resource query={resultApi.details(id)}>
+      {(result) => <Details data={result} />}
+    </Resource>
   )
 }
+
 function Details({ data: r }: { data: Result }) {
   return (
     <section className="stack">

@@ -1,4 +1,4 @@
-import { Brand } from '../../../shared/ui/Brand'
+import { Brand } from '@/shared/ui/Brand'
 import styles from './GuestHeader.module.css'
 
 

@@ -1,26 +1,29 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { request } from '../../api'
+import { useEffect, useEffectEvent, useState, type ReactNode } from 'react'
+import type { Query } from '../../api'
 import { message } from './action'
 interface Props<T> {
-  path: string
+  query: Query<T>
   children: (data: T) => ReactNode
 }
 export function Resource<T>(props: Props<T>) {
-  return <Load key={props.path} {...props} />
+  return <Load key={props.query.key} {...props} />
 }
-function Load<T>({ path, children }: Props<T>) {
+function Load<T>({ query, children }: Props<T>) {
   const [data, setData] = useState<T>()
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
+  const load = useEffectEvent((signal: AbortSignal) => query.load(signal))
   useEffect(() => {
     const controller = new AbortController()
-    request<T>(path, { signal: controller.signal })
-      .then(setData)
+    load(controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setData(value)
+      })
       .catch((e) => {
         if (!controller.signal.aborted) setError(message(e))
       })
     return () => controller.abort()
-  }, [path, retry])
+  }, [retry])
   if (error)
     return (
       <section className="panel stack">

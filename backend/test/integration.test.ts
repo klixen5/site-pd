@@ -11,7 +11,7 @@ test(
     process.env.PORT = '3000'
     process.env.SESSION_TTL_SECONDS = '3600'
     const { app } = await import('../src/app.ts')
-    const { pool } = await import('../src/infrastructure/pool.ts')
+    const { pool } = await import('../src/shared/infrastructure/pool.ts')
     const server = app.listen(0, '127.0.0.1')
     t.after(async () => {
       server.close()

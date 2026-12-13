@@ -1,12 +1,13 @@
-import { Resource } from '../../../shared/ui/Async'
-import type { Summary, HistoryItem } from '../../../entities/test'
+import { Resource } from '@/shared/ui/Async'
+import { testApi } from '@/entities/test'
+import { resultApi } from '@/entities/result'
 import { StatCard } from './StatCard'
 import { SectionCard } from './SectionCard'
-import { useAuth } from '../../../entities/user'
-import testIcon from '../../../shared/assets/icons/tests.svg'
-import materialsIcon from '../../../shared/assets/icons/trainings.svg'
-import documentsIcon from '../../../shared/assets/icons/documents.svg'
-import resultsIcon from '../../../shared/assets/icons/results.svg'
+import { useAuth } from '@/entities/user'
+import testIcon from '@/shared/assets/icons/tests.svg'
+import materialsIcon from '@/shared/assets/icons/trainings.svg'
+import documentsIcon from '@/shared/assets/icons/documents.svg'
+import resultsIcon from '@/shared/assets/icons/results.svg'
 import styles from './HomePage.module.css'
 
 export function HomePage() {
@@ -23,9 +24,9 @@ export function HomePage() {
         <h2 className={styles.subtitle}>Обучение и проверка знаний по охране труда</h2>
       </header>
 
-      <Resource<Summary[]> path="/api/tests">
+      <Resource query={testApi.list}>
         {(tests) => (
-          <Resource<HistoryItem[]> path="/api/attempts">
+          <Resource query={resultApi.history}>
             {(history) => (
               <section className={styles.statistics}>
                 <StatCard count={tests.length} label="Доступные тесты" />

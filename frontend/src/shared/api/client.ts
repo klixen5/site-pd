@@ -1,8 +1,14 @@
-import { ApiError } from './ApiError'
-export async function request<T>(path: string, options?: RequestInit): Promise<T> {
+import { ApiError } from './ApiError.ts'
+
+interface RequestOptions extends RequestInit {
+  notifyUnauthorized?: boolean
+}
+
+export async function request<T>(path: string, init: RequestOptions = {}): Promise<T> {
+  const { notifyUnauthorized = true, ...options } = init
   const response = await fetch(path, options)
   if (!response.ok) {
-    if (response.status === 401 && !path.startsWith('/api/auth/'))
+    if (response.status === 401 && notifyUnauthorized)
       window.dispatchEvent(new Event('session-expired'))
     const body = await response.json().catch(() => null)
     throw new ApiError(response.status, body?.error?.message)
